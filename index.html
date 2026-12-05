@@ -1,1 +1,1311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpongeTrade GT — Jual Beli BGL / DL / WL Growtopia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow-bright: #fde047;
+      --yellow-main: #facc15;
+      --yellow-sponge: #eab308;
+      --yellow-dark: #a16207;
+      --yellow-deep: #713f12;
+      --up-green: #16a34a;
+      --down-red: #dc2626;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde047 48%, #facc15 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(161, 98, 7, 0.14) 2px, transparent 2px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Animasi Sponge Berjatuhan */
+    .falling-sponges {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .sponge-drop {
+      position: absolute;
+      top: -70px;
+      animation: spongeFall linear infinite;
+      filter: drop-shadow(0 5px 6px rgba(113, 63, 18, 0.22));
+      user-select: none;
+    }
+
+    @keyframes spongeFall {
+      0% {
+        transform: translateY(-70px) rotate(0deg) scale(0.95);
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) scale(1.05);
+      }
+      100% {
+        transform: translateY(112vh) rotate(360deg) scale(0.95);
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .sponge-card {
+      background: var(--card-bg);
+      border: 4px solid var(--yellow-dark);
+      border-radius: 26px;
+      box-shadow: 0 8px 0 var(--yellow-dark), 0 16px 28px rgba(113, 63, 18, 0.2);
+      padding: 24px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .hero {
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+    }
+
+    .logo-banner-wrap {
+      max-width: 440px;
+      margin: 0 auto 16px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid var(--yellow-dark);
+      box-shadow: 0 6px 0 var(--yellow-dark);
+      background: #0ea5e9;
+    }
+
+    .logo-banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+      color: var(--yellow-deep);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow-main);
+      color: var(--yellow-deep);
+      border: 3px solid var(--yellow-dark);
+      box-shadow: 0 4px 0 var(--yellow-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-s {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      padding: 11px 18px;
+      border-radius: 16px;
+      border: 3px solid var(--yellow-deep);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-s:active {
+      transform: translateY(3px);
+    }
+
+    .btn-s:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-dc {
+      background: #5865F2;
+      color: #fff;
+      border-color: #312e81;
+      box-shadow: 0 5px 0 #312e81;
+    }
+
+    .btn-yellow {
+      background: var(--yellow-main);
+      color: var(--yellow-deep);
+      box-shadow: 0 5px 0 var(--yellow-dark);
+    }
+
+    .btn-green {
+      background: #22c55e;
+      color: #fff;
+      border-color: #14532d;
+      box-shadow: 0 5px 0 #14532d;
+    }
+
+    .btn-red {
+      background: #ef4444;
+      color: #fff;
+      border-color: #7f1d1d;
+      box-shadow: 0 5px 0 #7f1d1d;
+    }
+
+    .btn-orange {
+      background: #f97316;
+      color: #fff;
+      border-color: #9a3412;
+      box-shadow: 0 5px 0 #9a3412;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 3px dashed #fde047;
+    }
+
+    .sec-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-title-group h2 {
+      font-size: 1.5rem;
+      color: var(--yellow-deep);
+    }
+
+    .bgl-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
+    }
+
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fefce8;
+      border: 3px solid var(--yellow-sponge);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .ticker-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ticker-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      color: var(--yellow-deep);
+    }
+
+    .live-price-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      padding: 4px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 2px solid var(--yellow-dark);
+    }
+
+    .delta-pill {
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .delta-up {
+      background: #dcfce7;
+      color: var(--up-green);
+      border: 2px solid var(--up-green);
+    }
+
+    .delta-down {
+      background: #fee2e2;
+      color: var(--down-red);
+      border: 2px solid var(--down-red);
+    }
+
+    .chart-canvas-wrap {
+      background: #fffef7;
+      border: 3px solid var(--yellow-dark);
+      border-radius: 18px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    canvas#bglChart {
+      width: 100%;
+      height: 300px;
+      display: block;
+    }
+
+    .channel-meta {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .channel-meta a {
+      color: var(--yellow-deep);
+      font-weight: 800;
+    }
+
+    /* Panel Admin Setting Harga */
+    .sync-box {
+      display: none;
+      margin-top: 16px;
+      background: #fef9c3;
+      border: 3px solid var(--yellow-dark);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .sync-box.open {
+      display: block;
+    }
+
+    .admin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .quick-step-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sync-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    /* Modal Login Admin */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .login-modal {
+      width: 100%;
+      max-width: 400px;
+      background: #fffef7;
+      border: 4px solid var(--yellow-dark);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--yellow-dark), 0 20px 35px rgba(0, 0, 0, 0.35);
+      padding: 24px;
+    }
+
+    .login-modal h3 {
+      font-size: 1.4rem;
+      color: var(--yellow-deep);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .login-modal p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .dual-price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .item-price-card {
+      background: #fefce8;
+      border: 3px solid var(--yellow-sponge);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 5px 0 var(--yellow-sponge);
+    }
+
+    .item-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .item-card-top h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.35rem;
+      color: var(--yellow-deep);
+    }
+
+    .curr-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid #fde047;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .curr-code {
+      color: var(--yellow-dark);
+      font-size: 0.9rem;
+    }
+
+    .curr-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .pay-order-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .pay-order-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bank-box {
+      background: #fefce8;
+      border: 3px solid var(--yellow-dark);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .bank-box h3 {
+      color: var(--yellow-deep);
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+    }
+
+    .bank-detail {
+      background: #fff;
+      border: 2px solid #fde047;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .bank-tag {
+      display: inline-block;
+      background: var(--yellow-main);
+      color: var(--yellow-deep);
+      border: 2px solid var(--yellow-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+
+    .bank-tag.seabank {
+      background: #ffedd5;
+      color: #9a3412;
+      border-color: #f97316;
+    }
+
+    .rek-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.18rem;
+      color: var(--yellow-deep);
+      letter-spacing: 0.5px;
+    }
+
+    .copy-mini-btn {
+      margin-top: 8px;
+      width: 100%;
+      justify-content: center;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    .curr-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .curr-chip {
+      background: var(--yellow-main);
+      color: var(--yellow-deep);
+      border: 2px solid var(--yellow-dark);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      color: var(--yellow-deep);
+      margin-bottom: 5px;
+      font-size: 0.92rem;
+    }
+
+    .inp {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 3px solid var(--yellow-sponge);
+      background: #fffef7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .inp:focus {
+      border-color: var(--yellow-dark);
+      background: #ffffff;
+    }
+
+    textarea.inp {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .total-preview {
+      background: #fef08a;
+      border: 3px solid var(--yellow-dark);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-weight: 800;
+      color: var(--yellow-deep);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .status-box.ok {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #16a34a;
+    }
+
+    .status-box.err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #dc2626;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--yellow-deep);
+      color: #fef08a;
+      border: 3px solid var(--yellow-main);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="falling-sponges" id="fallingSponges"></div>
+
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo-bgl" viewBox="0 0 64 64">
+      <polygon points="32,4 58,22 48,58 16,58 6,22" fill="#2563eb" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="32,10 51,24 43,52 21,52 13,24" fill="#60a5fa"/>
+      <polygon points="32,16 44,25 38,46 26,46 20,25" fill="#bfdbfe"/>
+      <circle cx="26" cy="24" r="3.5" fill="#ffffff"/>
+    </symbol>
+  </svg>
+
+  <div class="container">
+    <header class="sponge-card hero">
+      <div class="logo-banner-wrap">
+        <img src="logo-gt.jpg" alt="Logo GT Private Server" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="badge-pill">
+        <span>🧽</span>
+        <span>SPONGE MARKET • BGL / DL / WL GROWTOPIA</span>
+      </div>
+
+      <h1 class="hero-title">Jual Beli BGL, DL &amp; WL Growtopia</h1>
+      <p class="hero-sub">
+        Mengikuti pergerakan harga dari <b>GrowTools BGL (range=all)</b> • Payment IDR, USD, MYR, SGD
+      </p>
+
+      <div class="action-row">
+        <a href="https://discord.gg/SWZsr6nCc" target="_blank" rel="noopener noreferrer" class="btn-s btn-dc">
+          💬 Join Discord
+        </a>
+        <a href="https://growtools.id/bgl/?tf=d&kind=candle&side=1&unit=bgl&scale=0&range=all&ind=ma%2Cvol" target="_blank" rel="noopener noreferrer" class="btn-s btn-yellow">
+          📈 Buka GrowTools BGL
+        </a>
+        <button type="button" id="adminToggleBtn" onclick="handleAdminButtonClick()" class="btn-s btn-green">
+          🔒 Admin Setting Harga
+        </button>
+      </div>
+    </header>
+
+    <!-- LIVE CHART NAIK / TURUN HARGA BGL -->
+    <section class="sponge-card">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <svg class="bgl-icon"><use href="#logo-bgl"></use></svg>
+          <h2>Live Chart Naik / Turun Harga BGL</h2>
+        </div>
+        <span class="badge-pill" style="margin-bottom:0;">Acuan: growtools.id/bgl (range=all)</span>
+      </div>
+
+      <div class="chart-toolbar">
+        <div class="ticker-info">
+          <svg class="bgl-icon"><use href="#logo-bgl"></use></svg>
+          <span class="ticker-name">BGL / IDR</span>
+          <span class="live-price-tag" id="chartPriceLabel">Rp 150.000</span>
+          <span class="delta-pill delta-up" id="chartDeltaLabel">▲ +0.00%</span>
+        </div>
+        <div style="font-weight:800; font-size:0.88rem; color:var(--yellow-deep);">
+          Candlestick Live • Hijau = Naik | Merah = Turun
+        </div>
+      </div>
+
+      <div class="chart-canvas-wrap">
+        <canvas id="bglChart" width="940" height="300"></canvas>
+      </div>
+
+      <div class="channel-meta">
+        <span>
+          Sumber Harga:
+          <a href="https://growtools.id/bgl/?tf=d&kind=candle&side=1&unit=bgl&scale=0&range=all&ind=ma%2Cvol" target="_blank" rel="noopener noreferrer">
+            growtools.id/bgl/?tf=d&amp;kind=candle&amp;side=1&amp;unit=bgl&amp;scale=0&amp;range=all&amp;ind=ma%2Cvol
+          </a>
+        </span>
+        <span id="lastUpdateText">Update terakhir: Baru saja</span>
+      </div>
+
+      <!-- Panel Setting Harga Khusus Admin -->
+      <div class="sync-box" id="syncPanel">
+        <div class="admin-bar">
+          <h3>🔓 Panel Admin — Update Harga BGL &amp; DL</h3>
+          <button type="button" onclick="logoutAdmin()" class="btn-s btn-red" style="padding:7px 14px; font-size:0.86rem;">
+            🚪 Logout Admin
+          </button>
+        </div>
+        <p style="font-size:0.88rem; font-weight:700; color:var(--text-muted);">
+          Gunakan tombol naik/turun cepat atau masukkan harga BGL terbaru dari web GrowTools—harga DL &amp; semua mata uang langsung ikut berubah.
+        </p>
+
+        <div class="quick-step-row">
+          <button type="button" onclick="stepPrice(-5000)" class="btn-s btn-red">- Rp 5.000 (Turun)</button>
+          <button type="button" onclick="stepPrice(-1000)" class="btn-s btn-red">- Rp 1.000 (Turun)</button>
+          <button type="button" onclick="stepPrice(1000)" class="btn-s btn-green">+ Rp 1.000 (Naik)</button>
+          <button type="button" onclick="stepPrice(5000)" class="btn-s btn-green">+ Rp 5.000 (Naik)</button>
+        </div>
+
+        <div class="sync-grid">
+          <div>
+            <label style="font-size:0.85rem; font-weight:800; display:block; margin-bottom:4px;">Harga 1 BGL (IDR)</label>
+            <input type="number" id="inputBglIdr" class="inp" value="150000" min="1000" step="500" />
+          </div>
+          <div>
+            <label style="font-size:0.85rem; font-weight:800; display:block; margin-bottom:4px;">Rasio DL per BGL (Default 100 DL)</label>
+            <input type="number" id="inputDlPerBgl" class="inp" value="100" min="1" step="1" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" onclick="applyManualPrice()" class="btn-s btn-yellow" style="width:100%; justify-content:center;">
+              ✅ Set Harga Manual
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICE LIST BGL & DL -->
+    <section class="sponge-card">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <svg class="bgl-icon"><use href="#logo-bgl"></use></svg>
+          <h2>Price List BGL &amp; DL (Ikut GrowTools)</h2>
+        </div>
+        <span class="delta-pill delta-up" id="priceListStatus">● Sinkron Naik / Turun</span>
+      </div>
+
+      <div class="dual-price-grid">
+        <div class="item-price-card">
+          <div class="item-card-top">
+            <h3>
+              <svg class="bgl-icon"><use href="#logo-bgl"></use></svg>
+              <span>Harga 1 BGL</span>
+            </h3>
+            <span class="delta-pill delta-up" id="bglTrendBadge">▲ NAIK / TURUN</span>
+          </div>
+          <div class="curr-row"><span class="curr-code">🇮🇩 IDR (Rupiah)</span><span class="curr-val" id="bglIdrText">Rp 150.000</span></div>
+          <div class="curr-row"><span class="curr-code">🇺🇸 USD (Dollar)</span><span class="curr-val" id="bglUsdText">$ 9.49</span></div>
+          <div class="curr-row"><span class="curr-code">🇲🇾 MYR (Ringgit)</span><span class="curr-val" id="bglMyrText">RM 42.02</span></div>
+          <div class="curr-row"><span class="curr-code">🇸🇬 SGD (Singapore Dollar)</span><span class="curr-val" id="bglSgdText">S$ 12.76</span></div>
+        </div>
+
+        <div class="item-price-card">
+          <div class="item-card-top">
+            <h3>
+              <svg class="bgl-icon"><use href="#logo-bgl"></use></svg>
+              <span>Harga 1 DL</span>
+            </h3>
+            <span class="delta-pill delta-up" id="dlTrendBadge">● IKUT HARGA</span>
+          </div>
+          <div class="curr-row"><span class="curr-code">🇮🇩 IDR (Rupiah)</span><span class="curr-val" id="dlIdrText">Rp 1.500</span></div>
+          <div class="curr-row"><span class="curr-code">🇺🇸 USD (Dollar)</span><span class="curr-val" id="dlUsdText">$ 0.09</span></div>
+          <div class="curr-row"><span class="curr-code">🇲🇾 MYR (Ringgit)</span><span class="curr-val" id="dlMyrText">RM 0.42</span></div>
+          <div class="curr-row"><span class="curr-code">🇸🇬 SGD (Singapore Dollar)</span><span class="curr-val" id="dlSgdText">S$ 0.13</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT OCBC & SEABANK + KIRIM BUKTI TF -->
+    <section class="sponge-card">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <svg class="bgl-icon"><use href="#logo-bgl"></use></svg>
+          <h2>Pembayaran OCBC / SeaBank &amp; Kirim Bukti TF</h2>
+        </div>
+      </div>
+
+      <div class="pay-order-grid">
+        <div class="bank-box">
+          <h3>🏦 Detail Rekening Pembayaran</h3>
+
+          <div class="bank-detail">
+            <span class="bank-tag">BANK OCBC</span>
+            <div>No. Rekening: <span class="rek-num">693815901220</span></div>
+            <div>Atas Nama: <b>JACKY GUSNADI</b></div>
+            <button type="button" onclick="copyText('693815901220', 'Nomor rekening OCBC disalin!')" class="btn-s btn-yellow copy-mini-btn">
+              📋 Salin Rekening OCBC
+            </button>
+          </div>
+
+          <div class="bank-detail">
+            <span class="bank-tag seabank">SEABANK</span>
+            <div>No. Rekening: <span class="rek-num">901771005480</span></div>
+            <div>Atas Nama: <b>JACKY GUSNADI</b></div>
+            <button type="button" onclick="copyText('901771005480', 'Nomor rekening SeaBank disalin!')" class="btn-s btn-orange copy-mini-btn">
+              📋 Salin Rekening SeaBank
+            </button>
+          </div>
+
+          <div style="font-size:0.88rem; font-weight:800; color:var(--yellow-deep); margin-top:6px;">Mata Uang Didukung:</div>
+          <div class="curr-chips">
+            <span class="curr-chip">IDR</span>
+            <span class="curr-chip">USD</span>
+            <span class="curr-chip">MYR</span>
+            <span class="curr-chip">SGD</span>
+          </div>
+        </div>
+
+        <form id="tradeOrderForm">
+          <div class="form-group">
+            <label for="buyerDiscord">Username Discord / GrowID *</label>
+            <input type="text" id="buyerDiscord" class="inp" placeholder="Contoh: player_gt" required />
+          </div>
+
+          <div class="form-group">
+            <label for="paymentBank">Pilih Bank Tujuan Transfer *</label>
+            <select id="paymentBank" class="inp" required>
+              <option value="OCBC - 693815901220 (JACKY GUSNADI)">OCBC — 693815901220 (a.n. JACKY GUSNADI)</option>
+              <option value="SEABANK - 901771005480 (JACKY GUSNADI)">SEABANK — 901771005480 (a.n. JACKY GUSNADI)</option>
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label for="itemUnit">Item (BGL / DL / WL)</label>
+              <select id="itemUnit" class="inp" onchange="updateTotalEstimate()">
+                <option value="BGL">BGL</option>
+                <option value="DL">DL</option>
+                <option value="WL">WL (1/100 DL)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="payCurrency">Mata Uang Bayar</label>
+              <select id="payCurrency" class="inp" onchange="updateTotalEstimate()">
+                <option value="IDR">IDR</option>
+                <option value="USD">USD</option>
+                <option value="MYR">MYR</option>
+                <option value="SGD">SGD</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="itemQty">Jumlah Item</label>
+            <input type="number" id="itemQty" class="inp" value="1" min="0.1" step="any" oninput="updateTotalEstimate()" required />
+          </div>
+
+          <div class="form-group">
+            <label for="orderNote">Format Detail / Catatan Order (World / Catatan)</label>
+            <textarea id="orderNote" class="inp" placeholder="Contoh: World: SPONGEGT | Catatan: Drop di donate box"></textarea>
+          </div>
+
+          <div class="total-preview">
+            <span>Estimasi Bayar:</span>
+            <span id="estimatedTotalText" style="font-family:'Fredoka',sans-serif; font-size:1.15rem;">Rp 150.000</span>
+          </div>
+
+          <div class="form-group">
+            <label for="tfProof">Upload Bukti Transfer (OCBC / SeaBank) *</label>
+            <input type="file" id="tfProof" class="inp" accept="image/*" required />
+          </div>
+
+          <button type="submit" id="sendOrderBtn" class="btn-s btn-green" style="width:100%; justify-content:center;">
+            📤 Kirim Bukti TF &amp; Pesanan
+          </button>
+
+          <div id="tradeStatus" class="status-box"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL LOGIN ADMIN SETTING HARGA -->
+  <div class="modal-backdrop" id="adminLoginModal" onclick="closeLoginModalOnBg(event)">
+    <div class="login-modal">
+      <h3>🔐 Login Admin GTIX</h3>
+      <p>Masukkan Username &amp; Password untuk membuka pengaturan harga.</p>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminUsn">Username</label>
+          <input type="text" id="adminUsn" class="inp" placeholder="Masukkan Username" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPw">Password</label>
+          <input type="password" id="adminPw" class="inp" placeholder="Masukkan Password" required />
+        </div>
+        <div id="loginErrorBox" class="status-box err" style="margin-bottom:12px;"></div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" onclick="closeLoginModal()" class="btn-s btn-red" style="flex:1; justify-content:center;">
+            Batal
+          </button>
+          <button type="submit" class="btn-s btn-green" style="flex:1.4; justify-content:center;">
+            🔓 Login
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox">Tersalin!</div>
+
+  <script>
+    const PRICE_FEED_URL = "./price.json";
+    const ORDER_WEBHOOK_URL = "https://discord.com/api/webhooks/1578722832299589682/-7yLMUfuzPCMSb3oavFaLrBN3o8Q9Ul15JNQbfjq7wSHUhTuVsc0AJ4HLdYisLxiAGfX";
+
+    // Kredensial Admin Setting Harga
+    const ADMIN_USER = "GTIX";
+    const ADMIN_PASS = "AdminPanelGTIX";
+
+    let isAdminLoggedIn = sessionStorage.getItem("gtix_admin_auth") === "true";
+
+    function updateAdminUI() {
+      const btn = document.getElementById("adminToggleBtn");
+      const panel = document.getElementById("syncPanel");
+      if (isAdminLoggedIn) {
+        btn.textContent = "⚙️ Panel Setting Harga (Admin)";
+        panel.classList.add("open");
+      } else {
+        btn.textContent = "🔒 Admin Setting Harga";
+        panel.classList.remove("open");
+      }
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdminLoggedIn) {
+        document.getElementById("syncPanel").classList.toggle("open");
+      } else {
+        document.getElementById("loginErrorBox").style.display = "none";
+        document.getElementById("adminLoginForm").reset();
+        document.getElementById("adminLoginModal").classList.add("open");
+        setTimeout(() => document.getElementById("adminUsn").focus(), 100);
+      }
+    }
+
+    function closeLoginModal() {
+      document.getElementById("adminLoginModal").classList.remove("open");
+    }
+
+    function closeLoginModalOnBg(event) {
+      if (event.target.id === "adminLoginModal") {
+        closeLoginModal();
+      }
+    }
+
+    document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const usn = document.getElementById("adminUsn").value.trim();
+      const pw = document.getElementById("adminPw").value;
+      const errBox = document.getElementById("loginErrorBox");
+
+      if (usn === ADMIN_USER && pw === ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem("gtix_admin_auth", "true");
+        closeLoginModal();
+        updateAdminUI();
+        showToast("✅ Login berhasil! Selamat datang, GTIX.");
+      } else {
+        errBox.textContent = "❌ Username atau Password salah!";
+        errBox.style.display = "block";
+      }
+    });
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem("gtix_admin_auth");
+      updateAdminUI();
+      showToast("🔒 Berhasil logout dari Admin.");
+    }
+
+    const RATES_FROM_IDR = {
+      IDR: 1,
+      USD: 1 / 15800,
+      MYR: 1 / 3570,
+      SGD: 1 / 11760
+    };
+
+    let state = {
+      bglIdr: Number(localStorage.getItem("gt_sponge_bgl_idr")) || 150000,
+      prevBglIdr: Number(localStorage.getItem("gt_sponge_prev_bgl_idr")) || 150000,
+      dlPerBgl: Number(localStorage.getItem("gt_sponge_dl_per_bgl")) || 100,
+      candles: JSON.parse(localStorage.getItem("gt_sponge_candles") || "null") || generateInitialCandles(150000)
+    };
+
+    function generateInitialCandles(basePrice) {
+      const arr = [];
+      let cur = basePrice * 0.96;
+      for (let i = 0; i < 28; i++) {
+        const open = cur;
+        const delta = (Math.random() - 0.46) * (basePrice * 0.025);
+        const close = Math.max(1000, Math.round(open + delta));
+        const high = Math.max(open, close) + Math.round(Math.random() * basePrice * 0.01);
+        const low = Math.max(500, Math.min(open, close) - Math.round(Math.random() * basePrice * 0.01));
+        arr.push({ open, close, high, low });
+        cur = close;
+      }
+      arr[arr.length - 1].close = basePrice;
+      arr[arr.length - 1].high = Math.max(arr[arr.length - 1].open, basePrice) + Math.round(basePrice * 0.008);
+      arr[arr.length - 1].low = Math.min(arr[arr.length - 1].open, basePrice) - Math.round(basePrice * 0.008);
+      return arr;
+    }
+
+    function formatCurrency(idrAmount, curr) {
+      const val = idrAmount * RATES_FROM_IDR[curr];
+      if (curr === "IDR") return "Rp " + Math.round(val).toLocaleString("id-ID");
+      if (curr === "USD") return "$ " + val.toFixed(2);
+      if (curr === "MYR") return "RM " + val.toFixed(2);
+      if (curr === "SGD") return "S$ " + val.toFixed(2);
+      return val.toFixed(2);
+    }
+
+    function renderPricesAndChart() {
+      const bglIdr = state.bglIdr;
+      const dlIdr = bglIdr / state.dlPerBgl;
+      const pctChange = state.prevBglIdr > 0
+        ? (((bglIdr - state.prevBglIdr) / state.prevBglIdr) * 100)
+        : 0;
+      const isDown = pctChange < 0;
+
+      document.getElementById("chartPriceLabel").textContent = formatCurrency(bglIdr, "IDR");
+      const deltaEl = document.getElementById("chartDeltaLabel");
+      deltaEl.textContent = `${isDown ? "▼" : "▲"} ${pctChange >= 0 ? "+" : ""}${pctChange.toFixed(2)}%`;
+      deltaEl.className = `delta-pill ${isDown ? "delta-down" : "delta-up"}`;
+
+      document.getElementById("bglIdrText").textContent = formatCurrency(bglIdr, "IDR");
+      document.getElementById("bglUsdText").textContent = formatCurrency(bglIdr, "USD");
+      document.getElementById("bglMyrText").textContent = formatCurrency(bglIdr, "MYR");
+      document.getElementById("bglSgdText").textContent = formatCurrency(bglIdr, "SGD");
+
+      document.getElementById("dlIdrText").textContent = formatCurrency(dlIdr, "IDR");
+      document.getElementById("dlUsdText").textContent = formatCurrency(dlIdr, "USD");
+      document.getElementById("dlMyrText").textContent = formatCurrency(dlIdr, "MYR");
+      document.getElementById("dlSgdText").textContent = formatCurrency(dlIdr, "SGD");
+
+      const bglBadge = document.getElementById("bglTrendBadge");
+      const dlBadge = document.getElementById("dlTrendBadge");
+      bglBadge.textContent = isDown ? "▼ TURUN" : "▲ NAIK";
+      bglBadge.className = `delta-pill ${isDown ? "delta-down" : "delta-up"}`;
+      dlBadge.textContent = isDown ? "▼ IKUT TURUN" : "▲ IKUT NAIK";
+      dlBadge.className = `delta-pill ${isDown ? "delta-down" : "delta-up"}`;
+
+      document.getElementById("lastUpdateText").textContent =
+        `Update terakhir: ${new Date().toLocaleTimeString("id-ID")}`;
+
+      drawCandlestickChart();
+      updateTotalEstimate();
+    }
+
+    function drawCandlestickChart() {
+      const canvas = document.getElementById("bglChart");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padLeft = 18;
+      const padRight = 78;
+      const padTop = 20;
+      const padBottom = 26;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+
+      const highs = state.candles.map(c => c.high);
+      const lows = state.candles.map(c => c.low);
+      const maxP = Math.max(...highs) * 1.008;
+      const minP = Math.min(...lows) * 0.992;
+      const span = Math.max(1, maxP - minP);
+
+      const yForPrice = (p) => padTop + ((maxP - p) / span) * plotH;
+
+      ctx.strokeStyle = "#fef08a";
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "#713f12";
+      ctx.font = "bold 12px 'Plus Jakarta Sans', sans-serif";
+
+      for (let i = 0; i <= 4; i++) {
+        const ratio = i / 4;
+        const y = padTop + ratio * plotH;
+        const priceVal = maxP - ratio * span;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(w - padRight, y);
+        ctx.stroke();
+        ctx.fillText(Math.round(priceVal).toLocaleString("id-ID"), w - padRight + 8, y + 4);
+      }
+
+      const stepX = plotW / state.candles.length;
+      const bodyW = Math.max(6, Math.min(22, stepX * 0.58));
+
+      state.candles.forEach((c, idx) => {
+        const xCenter = padLeft + idx * stepX + stepX / 2;
+        const isUp = c.close >= c.open;
+        const color = isUp ? "#16a34a" : "#dc2626";
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(xCenter, yForPrice(c.high));
+        ctx.lineTo(xCenter, yForPrice(c.low));
+        ctx.stroke();
+
+        const yOpen = yForPrice(c.open);
+        const yClose = yForPrice(c.close);
+        const topY = Math.min(yOpen, yClose);
+        const boxH = Math.max(4, Math.abs(yClose - yOpen));
+
+        ctx.fillStyle = color;
+        ctx.fillRect(xCenter - bodyW / 2, topY, bodyW, boxH);
+      });
+    }
+
+    function setNewBglPrice(newPrice, newDlPerBgl = state.dlPerBgl) {
+      const cleanPrice = Math.max(1000, Number(newPrice));
+      const cleanDl = Math.max(1, Number(newDlPerBgl));
+      const lastCandle = state.candles[state.candles.length - 1];
+      const openPrice = lastCandle ? lastCandle.close : state.bglIdr;
+
+      state.prevBglIdr = state.bglIdr;
+      state.bglIdr = cleanPrice;
+      state.dlPerBgl = cleanDl;
+
+      state.candles.push({
+        open: openPrice,
+        close: cleanPrice,
+        high: Math.max(openPrice, cleanPrice) + Math.round(cleanPrice * 0.007),
+        low: Math.min(openPrice, cleanPrice) - Math.round(cleanPrice * 0.007)
+      });
+
+      if (state.candles.length > 32) {
+        state.candles.shift();
+      }
+
+      localStorage.setItem("gt_sponge_bgl_idr", String(state.bglIdr));
+      localStorage.setItem("gt_sponge_prev_bgl_idr", String(state.prevBglIdr));
+      localStorage.setItem("gt_sponge_dl_per_bgl", String(state.dlPerBgl));
+      localStorage.setItem("gt_sponge_candles", JSON.stringify(state.candles));
+      document.getElementById("inputBglIdr").value = state.bglIdr;
+
+      renderPricesAndChart();
+    }
+
+    function stepPrice(deltaIdr) {
+      if (!isAdminLoggedIn) return;
+      setNewBglPrice(state.bglIdr + deltaIdr, state.dlPerBgl);
+      showToast(deltaIdr >= 0 ? "Harga BGL & DL naik!" : "Harga BGL & DL turun!");
+    }
+
+    function applyManualPrice() {
+      if (!isAdminLoggedIn) return;
+      const p = Number(document.getElementById("inputBglIdr").value);
+      const dl = Number(document.getElementById("inputDlPerBgl").value);
+      if (!p || p <= 0) return;
+      setNewBglPrice(p, dl || 100);
+      showToast("Harga BGL & DL diperbarui!");
+    }
+
+    function updateTotalEstimate() {
+      const unit = document.getElementById("itemUnit").value;
+      const qty = Math.max(0, Number(document.getElementById("itemQty").value) || 0);
+      const curr = document.getElementById("payCurrency").value;
+
+      const dlPrice = state.bglIdr / state.dlPerBgl;
+      let unitIdr = state.bglIdr;
+      if (unit === "DL") unitIdr = dlPrice;
+      if (unit === "WL") unitIdr = dlPrice / 100;
+
+      document.getElementById("estimatedTotalText").textContent = formatCurrency(unitIdr * qty, curr);
+    }
+
+    async function pollPriceFeed() {
+      if (!PRICE_FEED_URL) return;
+      try {
+        const res = await fetch(`${PRICE_FEED_URL}?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.bglIdr === "number" && data.bglIdr !== state.bglIdr) {
+          setNewBglPrice(data.bglIdr, data.dlPerBgl || state.dlPerBgl);
+        }
+      } catch (_) {}
+    }
+
+    const spongeContainer = document.getElementById("fallingSponges");
+    const spongeEmojis = ["🧽", "🟨", "⭐", "🫧"];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement("div");
+      el.className = "sponge-drop";
+      el.textContent = spongeEmojis[i % spongeEmojis.length];
+      el.style.left = `${(i * 6.5) % 98}vw`;
+      el.style.fontSize = `${22 + (i % 4) * 6}px`;
+      el.style.animationDuration = `${7 + (i % 5) * 2}s`;
+      el.style.animationDelay = `${-(i * 1.1)}s`;
+      spongeContainer.appendChild(el);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    document.getElementById("tradeOrderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const buyer = document.getElementById("buyerDiscord").value.trim();
+      const bankSelected = document.getElementById("paymentBank").value;
+      const unit = document.getElementById("itemUnit").value;
+      const qty = document.getElementById("itemQty").value;
+      const curr = document.getElementById("payCurrency").value;
+      const note = document.getElementById("orderNote").value.trim() || "-";
+      const totalStr = document.getElementById("estimatedTotalText").textContent;
+      const fileInput = document.getElementById("tfProof");
+      const statusBox = document.getElementById("tradeStatus");
+      const sendBtn = document.getElementById("sendOrderBtn");
+
+      if (!fileInput.files || !fileInput.files[0]) {
+        statusBox.className = "status-box err";
+        statusBox.textContent = "Harap pilih file bukti transfer terlebih dahulu.";
+        return;
+      }
+
+      const file = fileInput.files[0];
+      sendBtn.disabled = true;
+      sendBtn.textContent = "⏳ Mengirim Format & Bukti TF...";
+      statusBox.style.display = "none";
+
+      const formatOrderText = [
+        `• Buyer / GrowID : ${buyer}`,
+        `• Item Order     : ${qty} ${unit}`,
+        `• Mata Uang      : ${curr}`,
+        `• Total Bayar    : ${totalStr}`,
+        `• Bank Tujuan    : ${bankSelected}`,
+        `• Catatan / World: ${note}`
+      ].join("\n");
+
+      const payload = {
+        username: "SpongeTrade Order & TF",
+        embeds: [{
+          title: "🧽 FORMAT ORDER & BUKTI TRANSFER BARU",
+          color: 16366096,
+          fields: [
+            { name: "👤 Buyer / GrowID", value: buyer, inline: true },
+            { name: "💎 Item & Jumlah", value: `${qty} ${unit}`, inline: true },
+            { name: "💱 Mata Uang", value: curr, inline: true },
+            { name: "💰 Estimasi Bayar", value: totalStr, inline: true },
+            { name: "🏦 Bank Tujuan", value: bankSelected, inline: false },
+            { name: "📋 Format Detail Order", value: "```" + formatOrderText + "```", inline: false }
+          ],
+          image: { url: `attachment://${file.name}` },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      const fd = new FormData();
+      fd.append("payload_json", JSON.stringify(payload));
+      fd.append("files[0]", file, file.name);
+
+      try {
+        const r = await fetch(ORDER_WEBHOOK_URL, { method: "POST", body: fd });
+        if (!r.ok) throw new Error();
+        statusBox.className = "status-box ok";
+        statusBox.textContent = "✅ Format order & bukti transfer berhasil dikirim ke Discord!";
+        e.target.reset();
+        updateTotalEstimate();
+      } catch {
+        statusBox.className = "status-box err";
+        statusBox.textContent = "❌ Gagal mengirim ke Discord Webhook. Periksa koneksi lalu coba lagi.";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "📤 Kirim Bukti TF & Pesanan";
+      }
+    });
+
+    document.getElementById("inputBglIdr").value = state.bglIdr;
+    document.getElementById("inputDlPerBgl").value = state.dlPerBgl;
+    updateAdminUI();
+    renderPricesAndChart();
+    pollPriceFeed();
+    setInterval(pollPriceFeed, 30000);
+  </script>
+</body>
+</html>
 
